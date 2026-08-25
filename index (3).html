@@ -1,0 +1,2935 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pedro Regedit Premium</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Tahoma,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#020914;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+button,
+input,
+select{
+    font-family:inherit;
+}
+
+/* ================= FUNDO ================= */
+
+.bg{
+    position:fixed;
+    inset:0;
+    z-index:-10;
+    background:
+        radial-gradient(circle at 15% 15%,rgba(0,110,255,.25),transparent 30%),
+        radial-gradient(circle at 85% 80%,rgba(0,90,255,.20),transparent 32%),
+        linear-gradient(135deg,#01050c,#031a38,#020b1c,#00152f);
+    background-size:300% 300%;
+    animation:bgMove 12s ease infinite alternate;
+}
+
+.bg:before,
+.bg:after{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    filter:blur(50px);
+}
+
+.bg:before{
+    background:rgba(0,100,255,.15);
+    left:-180px;
+    top:-150px;
+}
+
+.bg:after{
+    background:rgba(0,170,255,.12);
+    right:-180px;
+    bottom:-180px;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 0%}
+    100%{background-position:100% 100%}
+}
+
+/* ================= DINHEIRO ================= */
+
+.particles{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-5;
+}
+
+.particle{
+    position:absolute;
+    top:-60px;
+    font-size:20px;
+    filter:drop-shadow(0 0 8px #168cff);
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-60px) rotate(0);
+        opacity:0;
+    }
+    15%{
+        opacity:.85;
+    }
+    100%{
+        transform:translateY(115vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* ================= LOGIN ================= */
+
+#login{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.login-card{
+    width:100%;
+    max-width:420px;
+    padding:38px 30px;
+    border-radius:28px;
+    background:rgba(4,14,29,.94);
+    border:1px solid rgba(30,140,255,.38);
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.75),
+        0 0 45px rgba(0,100,255,.15);
+    backdrop-filter:blur(22px);
+}
+
+.premium{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:10px 16px;
+    border-radius:30px;
+    color:#45a8ff;
+    border:1px solid rgba(35,145,255,.25);
+    background:rgba(10,55,105,.35);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.premium-dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#168cff;
+    box-shadow:0 0 14px #168cff;
+}
+
+.login-title{
+    text-align:center;
+    font-size:40px;
+    margin:32px 0 10px;
+    color:#168cff;
+    text-shadow:0 0 25px rgba(0,120,255,.4);
+    letter-spacing:2px;
+}
+
+.login-sub{
+    text-align:center;
+    color:#a0b2c9;
+    font-size:15px;
+    margin-bottom:30px;
+}
+
+.login-sub b{
+    color:#168cff;
+}
+
+.label{
+    display:block;
+    color:#2996ff;
+    font-size:14px;
+    font-weight:800;
+    margin-bottom:9px;
+}
+
+.key-box{
+    display:flex;
+    gap:9px;
+}
+
+.key-box input{
+    min-width:0;
+    flex:1;
+    padding:17px;
+    border-radius:14px;
+    border:1px solid rgba(30,130,255,.25);
+    outline:none;
+    background:rgba(0,8,20,.75);
+    color:white;
+    font-size:15px;
+}
+
+.key-box input:focus{
+    border-color:#168cff;
+    box-shadow:0 0 20px rgba(0,120,255,.15);
+}
+
+.key-box button{
+    border:0;
+    border-radius:14px;
+    padding:0 20px;
+    background:linear-gradient(135deg,#168cff,#0751dc);
+    color:white;
+    cursor:pointer;
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:18px 0;
+    color:#8ca1ba;
+    font-size:14px;
+}
+
+.options label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.options input{
+    width:19px;
+    height:19px;
+    accent-color:#168cff;
+}
+
+.validate,
+.getkey{
+    width:100%;
+    padding:16px;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:900;
+}
+
+.validate{
+    border:0;
+    background:linear-gradient(135deg,#168cff,#0751dc);
+    color:#fff;
+    font-size:16px;
+}
+
+.getkey{
+    margin-top:12px;
+    border:1px solid #168cff;
+    background:rgba(5,30,60,.55);
+    color:#75bcff;
+}
+
+.warning{
+    margin-top:18px;
+    padding:15px;
+    border-radius:14px;
+    background:rgba(5,25,48,.55);
+    color:#8ea4bc;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.warning b{
+    color:#168cff;
+}
+
+.creator{
+    text-align:center;
+    color:#168cff;
+    font-weight:800;
+    margin-top:25px;
+}
+
+.admin{
+    text-align:center;
+    color:#758ba4;
+    font-size:13px;
+    margin-top:8px;
+}
+
+.error{
+    display:none;
+    margin-top:12px;
+    padding:11px;
+    border-radius:10px;
+    text-align:center;
+    background:rgba(255,40,70,.1);
+    border:1px solid rgba(255,50,80,.25);
+    color:#ff7085;
+}
+
+.error.show{
+    display:block;
+}
+
+/* ================= APP ================= */
+
+#app{
+    display:none;
+    min-height:100vh;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+#app.active{
+    display:flex;
+}
+
+.app{
+    width:100%;
+    max-width:480px;
+}
+
+.panel{
+    background:rgba(5,14,28,.94);
+    border:1px solid rgba(40,140,255,.25);
+    border-radius:24px;
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.7),
+        0 0 45px rgba(0,100,255,.12);
+    backdrop-filter:blur(20px);
+    overflow:hidden;
+}
+
+.header{
+    padding:20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid rgba(50,130,255,.13);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo{
+    width:46px;
+    height:46px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:13px;
+    background:linear-gradient(135deg,#168cff,#064edb);
+    box-shadow:0 0 25px rgba(0,110,255,.35);
+    font-size:22px;
+    font-weight:900;
+}
+
+.brand h1{
+    font-size:19px;
+}
+
+.brand span{
+    display:block;
+    color:#4faaff;
+    font-size:11px;
+    margin-top:3px;
+}
+
+.infoBtn{
+    width:48px;
+    height:48px;
+    border:1px solid rgba(50,140,255,.3);
+    border-radius:13px;
+    background:rgba(15,35,65,.65);
+    color:#55a9ff;
+    cursor:pointer;
+    font-size:22px;
+}
+
+.main-content{
+    padding:20px;
+}
+
+.premium-small{
+    text-align:center;
+    color:#62b6ff;
+    font-size:19px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.line{
+    width:100%;
+    height:2px;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        #168cff,
+        transparent
+    );
+    margin-bottom:20px;
+}
+
+/* ================= ABAS ================= */
+
+.tabs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.tab{
+    padding:11px;
+    border:0;
+    border-radius:8px;
+    background:#0d1420;
+    color:#b8c6d8;
+    cursor:pointer;
+}
+
+.tab.active{
+    background:linear-gradient(135deg,#168cff,#0751dc);
+    color:#fff;
+}
+
+/* ================= JOGOS ================= */
+
+.games{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.game-card{
+    width:100%;
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid rgba(40,140,255,.3);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(8,42,82,.75),
+            rgba(3,18,38,.85)
+        );
+    color:#fff;
+    cursor:pointer;
+    text-align:left;
+    transition:.2s;
+}
+
+.game-card:hover{
+    border-color:#168cff;
+    box-shadow:0 0 20px rgba(0,120,255,.18);
+}
+
+.game-card:active{
+    transform:scale(.98);
+}
+
+.game-icon{
+    width:52px;
+    height:52px;
+    flex:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+    background:linear-gradient(145deg,#168cff,#0751dc);
+    border:1px solid rgba(100,190,255,.4);
+    box-shadow:0 0 15px rgba(0,120,255,.25);
+    font-size:27px;
+}
+
+.game-info{
+    flex:1;
+}
+
+.game-info strong{
+    display:block;
+    color:#e7f3ff;
+    font-size:15px;
+}
+
+.game-info span{
+    display:block;
+    color:#7189a6;
+    font-size:10px;
+    margin-top:4px;
+}
+
+.game-arrow{
+    color:#55aaff;
+    font-size:20px;
+}
+
+/* ================= OPÇÕES ================= */
+
+.option{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:7px 0;
+    color:#e2e9f2;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.option input{
+    width:22px;
+    height:22px;
+    accent-color:#168cff;
+}
+
+.performance{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin:15px 0;
+}
+
+.performance-box{
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    border-radius:11px;
+    border:1px solid rgba(40,140,255,.3);
+    background:linear-gradient(
+        145deg,
+        rgba(8,42,82,.75),
+        rgba(3,18,38,.8)
+    );
+    cursor:pointer;
+    transition:.2s;
+    user-select:none;
+}
+
+.performance-box:hover{
+    border-color:#168cff;
+    box-shadow:0 0 20px rgba(0,120,255,.2);
+}
+
+.performance-box:active{
+    transform:scale(.97);
+}
+
+.performance-box.selected{
+    border-color:#168cff;
+    background:linear-gradient(
+        145deg,
+        rgba(12,75,140,.9),
+        rgba(3,25,55,.95)
+    );
+    box-shadow:
+        0 0 20px rgba(0,120,255,.3),
+        inset 0 0 20px rgba(0,120,255,.08);
+}
+
+.performance-box strong{
+    color:#55aaff;
+    font-size:17px;
+}
+
+.performance-box span{
+    color:#7189a6;
+    font-size:10px;
+    margin-top:3px;
+}
+
+.range-box{
+    margin-top:10px;
+    padding:13px 0;
+    border-top:1px solid rgba(40,130,255,.25);
+}
+
+.range-head{
+    display:flex;
+    justify-content:space-between;
+    color:#dce8f5;
+    margin-bottom:9px;
+}
+
+.range-head span:last-child{
+    color:#60b5ff;
+    font-weight:800;
+}
+
+input[type="range"]{
+    width:100%;
+    accent-color:#168cff;
+}
+
+.select{
+    width:100%;
+    margin-top:17px;
+    padding:13px;
+    border-radius:8px;
+    border:1px solid #168cff;
+    background:#07101d;
+    color:#dce8f5;
+}
+
+.action,
+.main-button{
+    width:100%;
+    margin-top:15px;
+    padding:16px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:900;
+}
+
+.action{
+    border:0;
+    background:linear-gradient(135deg,#168cff,#0751dc);
+    color:#fff;
+}
+
+.main-button{
+    border:1px solid #168cff;
+    background:rgba(5,30,60,.7);
+    color:#75bcff;
+}
+
+.main-button.active{
+    background:linear-gradient(135deg,#168cff,#0751dc);
+    color:white;
+}
+
+/* ================= MIRA ================= */
+
+.crosshair-controls{
+    display:none;
+    margin-top:12px;
+    padding:16px;
+    border-radius:16px;
+    background:linear-gradient(
+        145deg,
+        rgba(8,40,78,.7),
+        rgba(3,18,36,.8)
+    );
+    border:1px solid rgba(45,145,255,.2);
+}
+
+.crosshair-controls.show{
+    display:block;
+}
+
+.crosshair-controls h3{
+    text-align:center;
+    color:#55aaff;
+    font-size:15px;
+    margin-bottom:14px;
+}
+
+.control{
+    margin-bottom:14px;
+}
+
+.control-head{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:7px;
+    font-size:12px;
+}
+
+.control-value{
+    color:#55aaff;
+    font-weight:900;
+}
+
+.center-btn{
+    width:100%;
+    padding:12px;
+    border:1px solid #168cff;
+    border-radius:10px;
+    background:#061b33;
+    color:#75bcff;
+    font-weight:900;
+    cursor:pointer;
+}
+
+/* ================= GERADOR ================= */
+
+.generator{
+    margin-top:18px;
+    padding:17px;
+    border-radius:18px;
+    background:linear-gradient(
+        145deg,
+        rgba(8,40,78,.7),
+        rgba(3,18,36,.8)
+    );
+    border:1px solid rgba(45,145,255,.2);
+}
+
+.generator-title{
+    text-align:center;
+    color:#55aaff;
+    font-size:16px;
+    font-weight:900;
+    margin-bottom:5px;
+}
+
+.generator-sub{
+    text-align:center;
+    color:#7189a6;
+    font-size:10px;
+    margin-bottom:15px;
+}
+
+.device-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-bottom:15px;
+}
+
+.device-item{
+    padding:10px;
+    border-radius:10px;
+    background:rgba(0,12,28,.65);
+    border:1px solid rgba(50,130,255,.12);
+}
+
+.device-item small{
+    display:block;
+    color:#607994;
+    font-size:8px;
+    margin-bottom:4px;
+}
+
+.device-item strong{
+    color:#d5e8ff;
+    font-size:10px;
+    word-break:break-word;
+}
+
+.sensitivity-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+}
+
+.sens-box{
+    padding:11px;
+    border-radius:10px;
+    background:rgba(2,14,29,.9);
+    border:1px solid rgba(50,130,255,.14);
+}
+
+.sens-box small{
+    display:block;
+    color:#607994;
+    font-size:9px;
+    margin-bottom:5px;
+}
+
+.sens-box strong{
+    color:#55aaff;
+    font-size:18px;
+}
+
+.sens-full{
+    grid-column:1/-1;
+}
+
+.generate-btn,
+.copy-btn{
+    width:100%;
+    padding:13px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:900;
+}
+
+.generate-btn{
+    margin-top:14px;
+    border:0;
+    background:linear-gradient(135deg,#168cff,#0751dc);
+    color:#fff;
+}
+
+.copy-btn{
+    margin-top:8px;
+    border:1px solid #168cff;
+    background:#061b33;
+    color:#75bcff;
+}
+
+/* ================= BOLINHA ================= */
+
+.floating{
+    position:fixed;
+    right:15px;
+    bottom:90px;
+    display:none;
+    align-items:center;
+    gap:5px;
+    z-index:5000;
+    touch-action:none;
+    user-select:none;
+}
+
+.floating.show{
+    display:flex;
+}
+
+.float-ball{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    border:2px solid rgba(80,180,255,.8);
+    background:linear-gradient(145deg,#168cff,#0751dc);
+    box-shadow:0 0 25px rgba(0,120,255,.55);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:25px;
+    cursor:grab;
+}
+
+.float-ball:active{
+    cursor:grabbing;
+}
+
+.float-close{
+    width:20px;
+    height:20px;
+    border:1px solid rgba(120,190,255,.6);
+    border-radius:50%;
+    background:#061427;
+    color:#8ecaff;
+    font-size:11px;
+    cursor:pointer;
+}
+
+/* ================= MINI PAINEL ================= */
+
+.mini-panel{
+    position:fixed;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:310px;
+    height:390px;
+    max-width:calc(100vw - 30px);
+    display:none;
+    overflow:hidden;
+    z-index:4999;
+    border-radius:18px;
+    background:rgba(3,15,31,.97);
+    border:1px solid rgba(40,140,255,.5);
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.8),
+        0 0 30px rgba(0,110,255,.2);
+    user-select:none;
+}
+
+.mini-panel.show{
+    display:block;
+}
+
+/* ================= DINHEIRO DO MINI PAINEL ================= */
+
+.mini-money{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    opacity:.45;
+}
+
+.mini-money span{
+    position:absolute;
+    top:-30px;
+    font-size:16px;
+    animation:miniFall linear infinite;
+}
+
+@keyframes miniFall{
+    0%{
+        transform:translateY(-30px) rotate(0);
+        opacity:0;
+    }
+    15%{
+        opacity:.8;
+    }
+    100%{
+        transform:translateY(430px) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.mini-content{
+    position:relative;
+    z-index:2;
+    height:100%;
+    padding:14px;
+    overflow-y:auto;
+}
+
+.mini-content::-webkit-scrollbar{
+    width:4px;
+}
+
+.mini-content::-webkit-scrollbar-thumb{
+    background:#168cff;
+    border-radius:10px;
+}
+
+.mini-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+    cursor:move;
+}
+
+.mini-head strong{
+    color:#58aaff;
+    font-size:14px;
+}
+
+.mini-close{
+    width:26px;
+    height:26px;
+    border:0;
+    border-radius:7px;
+    background:#0b213b;
+    color:#7fc4ff;
+    cursor:pointer;
+}
+
+.mini-section{
+    padding:10px;
+    margin-bottom:9px;
+    border-radius:12px;
+    background:rgba(4,25,48,.82);
+    border:1px solid rgba(50,130,255,.15);
+}
+
+.mini-section-title{
+    color:#55aaff;
+    font-weight:900;
+    font-size:11px;
+    margin-bottom:7px;
+}
+
+.mini-option{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:5px 0;
+    color:#dbeaff;
+    font-size:11px;
+    cursor:pointer;
+}
+
+.mini-option input{
+    width:16px;
+    height:16px;
+    accent-color:#168cff;
+}
+
+.mini-range{
+    margin-top:8px;
+}
+
+.mini-range label{
+    display:flex;
+    justify-content:space-between;
+    color:#dce8f5;
+    font-size:10px;
+    margin-bottom:4px;
+}
+
+.mini-range label span{
+    color:#55aaff;
+    font-weight:900;
+}
+
+.mini-range input{
+    width:100%;
+}
+
+.mini-sens{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:5px;
+}
+
+.mini-sens div{
+    padding:6px;
+    border-radius:7px;
+    background:#061a30;
+}
+
+.mini-sens small{
+    display:block;
+    color:#607994;
+    font-size:7px;
+}
+
+.mini-sens strong{
+    color:#55aaff;
+    font-size:12px;
+}
+
+/* ================= MIRA NA TELA ================= */
+
+.crosshair{
+    position:fixed;
+    left:50%;
+    top:50%;
+    width:70px;
+    height:70px;
+    transform:translate(-50%,-50%);
+    display:none;
+    pointer-events:none;
+    z-index:9000;
+    filter:drop-shadow(0 0 7px #168cff);
+}
+
+.crosshair.active{
+    display:block;
+}
+
+.crosshair-line{
+    position:absolute;
+    background:#168cff;
+    box-shadow:
+        0 0 5px #168cff,
+        0 0 12px rgba(0,140,255,.8);
+    border-radius:4px;
+}
+
+.horizontal{
+    width:100%;
+    height:3px;
+    left:0;
+    top:calc(50% - 1.5px);
+}
+
+.vertical{
+    width:3px;
+    height:100%;
+    left:calc(50% - 1.5px);
+    top:0;
+}
+
+.crosshair-center{
+    position:absolute;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    border:2px solid #168cff;
+    background:rgba(0,110,255,.18);
+    box-shadow:
+        0 0 8px #168cff,
+        0 0 18px rgba(0,140,255,.8);
+    left:calc(50% - 4.5px);
+    top:calc(50% - 4.5px);
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translateX(-50%) translateY(30px);
+    background:rgba(4,20,40,.97);
+    border:1px solid rgba(30,140,255,.35);
+    color:#bdddff;
+    padding:12px 18px;
+    border-radius:12px;
+    font-size:12px;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    z-index:10000;
+    white-space:nowrap;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+.footer{
+    text-align:center;
+    color:#405a76;
+    font-size:9px;
+    letter-spacing:2px;
+    padding:0 20px 20px;
+}
+
+@media(max-width:430px){
+
+    .login-card{
+        padding:30px 20px;
+    }
+
+    .login-title{
+        font-size:31px;
+    }
+
+    .mini-panel{
+        width:300px;
+        height:380px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- DINHEIROS DO FUNDO -->
+
+<div class="particles">
+    <span class="particle" style="left:5%;animation-duration:8s">💰</span>
+    <span class="particle" style="left:18%;animation-duration:11s">💵</span>
+    <span class="particle" style="left:35%;animation-duration:9s">💰</span>
+    <span class="particle" style="left:52%;animation-duration:12s">✦</span>
+    <span class="particle" style="left:70%;animation-duration:10s">💵</span>
+    <span class="particle" style="left:88%;animation-duration:9s">💰</span>
+</div>
+
+<!-- ================= LOGIN ================= -->
+
+<section id="login">
+
+<div class="login-card">
+
+    <div class="premium">
+        <span class="premium-dot"></span>
+        PREMIUM ACCESS
+    </div>
+
+    <h1 class="login-title">
+        PEDRO REGEDIT
+    </h1>
+
+    <p class="login-sub">
+        Digite sua <b>key de acesso</b> para continuar.
+    </p>
+
+    <label class="label">
+        KEY DE ACESSO
+    </label>
+
+    <div class="key-box">
+
+        <input
+            type="password"
+            id="password"
+            placeholder="INGRESE SUA KEY"
+            autocomplete="off"
+        >
+
+        <button onclick="togglePassword();somClique()">👁</button>
+
+    </div>
+
+    <div class="options">
+
+        <label>
+            <input type="checkbox" id="remember" onchange="somClique()">
+            Lembrar acesso
+        </label>
+
+        <span>🔒 Seguro</span>
+
+    </div>
+
+    <button class="validate" onclick="login()">
+        ENTRAR
+    </button>
+
+    <button class="getkey" onclick="getKey()">
+        OBTER KEY
+    </button>
+
+    <div class="error" id="error">
+        ❌ Key incorreta. Tente novamente.
+    </div>
+
+    <div class="warning">
+        <b>⚠️ Aviso:</b><br>
+        Área exclusiva para usuários autorizados.
+        Não compartilhe sua chave de acesso.
+    </div>
+
+    <div class="creator">
+        PEDRO REGEDIT
+    </div>
+
+    <div class="admin">
+        Sistema Premium
+    </div>
+
+</div>
+
+</section>
+
+<!-- ================= APP ================= -->
+
+<section id="app">
+
+<div class="app">
+
+<div class="panel">
+
+    <div class="header">
+
+        <div class="brand">
+
+            <div class="logo">P</div>
+
+            <div>
+                <h1>PEDRO REGEDIT</h1>
+                <span>PREMIUM SYSTEM</span>
+            </div>
+
+        </div>
+
+        <button class="infoBtn" onclick="showFloatingPanel()">
+            ☠️
+        </button>
+
+    </div>
+
+    <div class="main-content">
+
+        <div class="premium-small">
+            CONFIGURAÇÕES PREMIUM
+        </div>
+
+        <div class="line"></div>
+
+        <!-- ABAS -->
+
+        <div class="tabs">
+
+            <button
+                class="tab active"
+                id="tabPerformance"
+                onclick="trocarAba('performance')">
+                ⚡ PERFORMANCE
+            </button>
+
+            <button
+                class="tab"
+                id="tabJogos"
+                onclick="trocarAba('jogos')">
+                🎮 JOGOS
+            </button>
+
+        </div>
+
+        <!-- ================= PERFORMANCE ================= -->
+
+        <div id="performanceContent">
+
+            <label class="option">
+                <input type="checkbox" checked onchange="somClique()">
+                Otimização de FPS
+            </label>
+
+            <label class="option">
+                <input type="checkbox" checked onchange="somClique()">
+                Redução de delay
+            </label>
+
+            <label class="option">
+                <input type="checkbox" onchange="somClique()">
+                Modo desempenho máximo
+            </label>
+
+            <label class="option">
+                <input type="checkbox" onchange="somClique()">
+                Otimização de toque
+            </label>
+
+            <label class="option">
+                <input type="checkbox" onchange="somClique()">
+                Estabilidade de conexão
+            </label>
+
+            <!-- 120 FPS E 240 HZ CLICÁVEIS -->
+
+            <div class="performance">
+
+                <div
+                    class="performance-box"
+                    id="fps120"
+                    onclick="selecionarPerformance('120 FPS','fps120')">
+
+                    <strong>120 FPS</strong>
+                    <span>FPS MÁXIMO</span>
+
+                </div>
+
+                <div
+                    class="performance-box"
+                    id="hz240"
+                    onclick="selecionarPerformance('240 Hz','hz240')">
+
+                    <strong>240 Hz</strong>
+                    <span>TAXA DE ATUALIZAÇÃO</span>
+
+                </div>
+
+            </div>
+
+            <div class="range-box">
+
+                <div class="range-head">
+                    <span>Otimização</span>
+                    <span id="optimizationValue">85%</span>
+                </div>
+
+                <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="85"
+                    oninput="atualizarRange(this.value)">
+
+            </div>
+
+            <select class="select" onchange="somSucesso();showToast('Configuração selecionada')">
+
+                <option>Desempenho máximo</option>
+                <option>Equilibrado</option>
+                <option>Economia</option>
+
+            </select>
+
+            <button
+                class="action"
+                onclick="aplicarConfiguracoes()">
+                ⚡ APLICAR CONFIGURAÇÕES
+            </button>
+
+            <button
+                class="main-button"
+                id="crosshairButton"
+                onclick="toggleCrosshair()">
+                🎯 ATIVAR MIRA
+            </button>
+
+            <!-- CONTROLES DA MIRA -->
+
+            <div
+                class="crosshair-controls"
+                id="crosshairControls">
+
+                <h3>CONTROLE DA MIRA</h3>
+
+                <div class="control">
+
+                    <div class="control-head">
+                        <span>Tamanho</span>
+                        <span
+                            class="control-value"
+                            id="crosshairSizeValue">
+                            70
+                        </span>
+                    </div>
+
+                    <input
+                        type="range"
+                        min="30"
+                        max="150"
+                        value="70"
+                        oninput="alterarMira('size',this.value)">
+
+                </div>
+
+                <div class="control">
+
+                    <div class="control-head">
+                        <span>Espessura</span>
+                        <span
+                            class="control-value"
+                            id="crosshairWidthValue">
+                            3
+                        </span>
+                    </div>
+
+                    <input
+                        type="range"
+                        min="1"
+                        max="8"
+                        value="3"
+                        oninput="alterarMira('width',this.value)">
+
+                </div>
+
+                <button
+                    class="center-btn"
+                    onclick="centralizarMira()">
+                    CENTRALIZAR MIRA
+                </button>
+
+            </div>
+
+            <!-- GERADOR -->
+
+            <div class="generator">
+
+                <div class="generator-title">
+                    GERADOR PREMIUM
+                </div>
+
+                <div class="generator-sub">
+                    CONFIGURAÇÃO AUTOMÁTICA DO DISPOSITIVO
+                </div>
+
+                <div class="device-info">
+
+                    <div class="device-item">
+                        <small>DISPOSITIVO</small>
+                        <strong id="deviceName">
+                            Android
+                        </strong>
+                    </div>
+
+                    <div class="device-item">
+                        <small>PLATAFORMA</small>
+                        <strong id="platformName">
+                            Android
+                        </strong>
+                    </div>
+
+                    <div class="device-item">
+                        <small>RESOLUÇÃO</small>
+                        <strong id="resolution">
+                            Detectando...
+                        </strong>
+                    </div>
+
+                    <div class="device-item">
+                        <small>TOQUE</small>
+                        <strong>
+                            Otimizado
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="sensitivity-list">
+
+                    <div class="sens-box">
+                        <small>GERAL</small>
+                        <strong id="sensGeral">95</strong>
+                    </div>
+
+                    <div class="sens-box">
+                        <small>PONTO VERMELHO</small>
+                        <strong id="sensRed">92</strong>
+                    </div>
+
+                    <div class="sens-box">
+                        <small>2X</small>
+                        <strong id="sens2x">88</strong>
+                    </div>
+
+                    <div class="sens-box">
+                        <small>4X</small>
+                        <strong id="sens4x">82</strong>
+                    </div>
+
+                    <div class="sens-box sens-full">
+                        <small>PRECISÃO</small>
+                        <strong id="sensPrecisao">96</strong>
+                    </div>
+
+                </div>
+
+                <button
+                    class="generate-btn"
+                    onclick="gerarConfiguracao()">
+                    ⚡ GERAR CONFIGURAÇÃO
+                </button>
+
+                <button
+                    class="copy-btn"
+                    onclick="copiarConfiguracao()">
+                    📋 COPIAR CONFIGURAÇÃO
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- ================= JOGOS ================= -->
+
+        <div
+            class="games"
+            id="gamesContent">
+
+            <button
+                class="game-card"
+                onclick="abrirFreeFire()">
+
+                <div class="game-icon">
+                    🔥
+                </div>
+
+                <div class="game-info">
+
+                    <strong>
+                        Free Fire Normal
+                    </strong>
+
+                    <span>
+                        ABRIR FREE FIRE MAX
+                    </span>
+
+                </div>
+
+                <div class="game-arrow">
+                    ›
+                </div>
+
+            </button>
+
+            <button
+                class="game-card"
+                onclick="abrirFreeFire()">
+
+                <div class="game-icon">
+                    🔥
+                </div>
+
+                <div class="game-info">
+
+                    <strong>
+                        Free Fire Max
+                    </strong>
+
+                    <span>
+                        ABRIR FREE FIRE MAX
+                    </span>
+
+                </div>
+
+                <div class="game-arrow">
+                    ›
+                </div>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        PEDRO REGEDIT • PREMIUM SYSTEM
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= BOLINHA ================= -->
+
+<div
+    class="floating"
+    id="floating">
+
+    <button
+        class="float-ball"
+        onclick="toggleMiniPanel()">
+        ☠️
+    </button>
+
+    <button
+        class="float-close"
+        onclick="hideFloatingPanel();somClique()">
+        ×
+    </button>
+
+</div>
+
+<!-- ================= MINI PAINEL ================= -->
+
+<div
+    class="mini-panel"
+    id="miniPanel">
+
+    <div class="mini-money">
+
+        <span style="left:5%;animation-duration:4s">💰</span>
+        <span style="left:20%;animation-duration:6s">💵</span>
+        <span style="left:35%;animation-duration:5s">💰</span>
+        <span style="left:50%;animation-duration:7s">✦</span>
+        <span style="left:65%;animation-duration:5s">💵</span>
+        <span style="left:80%;animation-duration:6s">💰</span>
+        <span style="left:93%;animation-duration:4s">💵</span>
+
+    </div>
+
+    <div class="mini-content">
+
+        <div class="mini-head">
+
+            <strong>
+                PEDRO REGEDIT
+            </strong>
+
+            <button
+                class="mini-close"
+                onclick="toggleMiniPanel();somClique()">
+                ×
+            </button>
+
+        </div>
+
+        <div class="mini-section">
+
+            <div class="mini-section-title">
+                ⚡ PERFORMANCE
+            </div>
+
+            <label class="mini-option">
+                <input
+                    type="checkbox"
+                    checked
+                    onchange="somClique()">
+                Otimização FPS
+            </label>
+
+            <label class="mini-option">
+                <input
+                    type="checkbox"
+                    checked
+                    onchange="somClique()">
+                Redução de delay
+            </label>
+
+            <label class="mini-option">
+                <input
+                    type="checkbox"
+                    onchange="somClique()">
+                Desempenho máximo
+            </label>
+
+            <label class="mini-option">
+                <input
+                    type="checkbox"
+                    onchange="somClique()">
+                Toque otimizado
+            </label>
+
+        </div>
+
+        <div class="mini-section">
+
+            <div class="mini-section-title">
+                🎯 MIRA
+            </div>
+
+            <label class="mini-option">
+                <input
+                    type="checkbox"
+                    id="miniCrosshair"
+                    onchange="sincronizarMira(this.checked)">
+                Ativar mira
+            </label>
+
+            <div class="mini-range">
+
+                <label>
+                    <span>Tamanho</span>
+                    <span id="miniSizeValue">70</span>
+                </label>
+
+                <input
+                    type="range"
+                    min="30"
+                    max="150"
+                    value="70"
+                    oninput="miniSize(this.value)">
+
+            </div>
+
+        </div>
+
+        <div class="mini-section">
+
+            <div class="mini-section-title">
+                📊 DESEMPENHO
+            </div>
+
+            <div class="mini-sens">
+
+                <div>
+                    <small>FPS</small>
+                    <strong>120</strong>
+                </div>
+
+                <div>
+                    <small>HZ</small>
+                    <strong>240</strong>
+                </div>
+
+                <div>
+                    <small>DELAY</small>
+                    <strong>LOW</strong>
+                </div>
+
+                <div>
+                    <small>TOQUE</small>
+                    <strong>MAX</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="mini-section">
+
+            <div class="mini-section-title">
+                🎮 JOGO
+            </div>
+
+            <button
+                class="main-button"
+                style="margin-top:0"
+                onclick="abrirFreeFire()">
+                🔥 ABRIR FREE FIRE MAX
+            </button>
+
+        </div>
+
+        <div class="mini-section">
+
+            <div class="mini-section-title">
+                ⚙️ SISTEMA
+            </div>
+
+            <label class="mini-option">
+                <input
+                    type="checkbox"
+                    onchange="somClique()">
+                Estabilidade
+            </label>
+
+            <label class="mini-option">
+                <input
+                    type="checkbox"
+                    onchange="somClique()">
+                Conexão otimizada
+            </label>
+
+            <label class="mini-option">
+                <input
+                    type="checkbox"
+                    onchange="somClique()">
+                Resposta rápida
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= MIRA ================= -->
+
+<div
+    class="crosshair"
+    id="crosshair">
+
+    <div class="crosshair-line horizontal"></div>
+    <div class="crosshair-line vertical"></div>
+    <div class="crosshair-center"></div>
+
+</div>
+
+<!-- ================= TOAST ================= -->
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+<script>
+
+/* =========================================================
+   SISTEMA DE SONS
+   Sons são criados pelo próprio navegador.
+   Não precisa de arquivos MP3.
+========================================================= */
+
+let audioContext = null;
+
+function iniciarAudio(){
+
+    if(!audioContext){
+
+        const AudioCtx =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if(AudioCtx){
+            audioContext = new AudioCtx();
+        }
+    }
+
+    if(audioContext &&
+       audioContext.state === "suspended"){
+
+        audioContext.resume();
+    }
+}
+
+function tocarSom(tipo){
+
+    iniciarAudio();
+
+    if(!audioContext) return;
+
+    const agora = audioContext.currentTime;
+
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    if(tipo === "positivo"){
+
+        osc.type = "sine";
+
+        osc.frequency.setValueAtTime(
+            520,
+            agora
+        );
+
+        osc.frequency.exponentialRampToValueAtTime(
+            820,
+            agora + 0.12
+        );
+
+        gain.gain.setValueAtTime(
+            0.0001,
+            agora
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.16,
+            agora + 0.015
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            agora + 0.22
+        );
+
+        osc.start(agora);
+        osc.stop(agora + 0.23);
+
+    }else if(tipo === "erro"){
+
+        osc.type = "sine";
+
+        osc.frequency.setValueAtTime(
+            220,
+            agora
+        );
+
+        osc.frequency.exponentialRampToValueAtTime(
+            120,
+            agora + 0.16
+        );
+
+        gain.gain.setValueAtTime(
+            0.0001,
+            agora
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.15,
+            agora + 0.015
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            agora + 0.2
+        );
+
+        osc.start(agora);
+        osc.stop(agora + 0.21);
+
+    }else{
+
+        osc.type = "sine";
+
+        osc.frequency.setValueAtTime(
+            440,
+            agora
+        );
+
+        gain.gain.setValueAtTime(
+            0.0001,
+            agora
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.08,
+            agora + 0.01
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            agora + 0.08
+        );
+
+        osc.start(agora);
+        osc.stop(agora + 0.09);
+    }
+}
+
+function somClique(){
+    tocarSom("clique");
+}
+
+function somSucesso(){
+    tocarSom("positivo");
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+function showToast(text){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = text;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(
+        function(){
+
+            toast.classList.remove("show");
+
+        },
+        2200
+    );
+}
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+function togglePassword(){
+
+    const input =
+        document.getElementById("password");
+
+    if(input.type === "password"){
+
+        input.type = "text";
+
+    }else{
+
+        input.type = "password";
+
+    }
+}
+
+function login(){
+
+    iniciarAudio();
+
+    const password =
+        document.getElementById("password").value;
+
+    const error =
+        document.getElementById("error");
+
+    /*
+       SENHA DEFINIDA PELO USUÁRIO
+       1 9 8 3
+    */
+
+    if(password === "1983"){
+
+        tocarSom("positivo");
+
+        error.classList.remove("show");
+
+        document
+            .getElementById("login")
+            .style.display = "none";
+
+        document
+            .getElementById("app")
+            .classList.add("active");
+
+        showToast(
+            "✓ Acesso autorizado com sucesso"
+        );
+
+        detectarDispositivo();
+
+    }else{
+
+        tocarSom("erro");
+
+        error.classList.add("show");
+
+        showToast(
+            "✕ Key incorreta"
+        );
+    }
+}
+
+function getKey(){
+
+    tocarSom("clique");
+
+    showToast(
+        "Solicite sua key ao administrador."
+    );
+}
+
+/* =========================================================
+   ABAS
+========================================================= */
+
+function trocarAba(aba){
+
+    somClique();
+
+    const performance =
+        document.getElementById(
+            "performanceContent"
+        );
+
+    const jogos =
+        document.getElementById(
+            "gamesContent"
+        );
+
+    const tabPerformance =
+        document.getElementById(
+            "tabPerformance"
+        );
+
+    const tabJogos =
+        document.getElementById(
+            "tabJogos"
+        );
+
+    if(aba === "performance"){
+
+        performance.style.display = "block";
+        jogos.style.display = "none";
+
+        tabPerformance.classList.add("active");
+        tabJogos.classList.remove("active");
+
+    }else{
+
+        performance.style.display = "none";
+        jogos.style.display = "flex";
+
+        tabPerformance.classList.remove("active");
+        tabJogos.classList.add("active");
+    }
+}
+
+/* =========================================================
+   120 FPS / 240 HZ
+========================================================= */
+
+function selecionarPerformance(nome,id){
+
+    somSucesso();
+
+    document
+        .querySelectorAll(".performance-box")
+        .forEach(function(box){
+
+            box.classList.remove("selected");
+
+        });
+
+    const escolhido =
+        document.getElementById(id);
+
+    escolhido.classList.add("selected");
+
+    showToast(
+        "✓ " + nome + " selecionado"
+    );
+}
+
+/* =========================================================
+   RANGE
+========================================================= */
+
+function atualizarRange(valor){
+
+    document
+        .getElementById(
+            "optimizationValue"
+        )
+        .textContent = valor + "%";
+
+    somClique();
+}
+
+/* =========================================================
+   CONFIGURAÇÕES
+========================================================= */
+
+function aplicarConfiguracoes(){
+
+    somSucesso();
+
+    showToast(
+        "✓ Configurações aplicadas com sucesso"
+    );
+}
+
+/* =========================================================
+   MIRA
+========================================================= */
+
+let crosshairSize = 70;
+let crosshairWidth = 3;
+
+function toggleCrosshair(){
+
+    somClique();
+
+    const crosshair =
+        document.getElementById("crosshair");
+
+    const controls =
+        document.getElementById(
+            "crosshairControls"
+        );
+
+    const button =
+        document.getElementById(
+            "crosshairButton"
+        );
+
+    if(
+        crosshair.classList.contains("active")
+    ){
+
+        crosshair.classList.remove("active");
+
+        controls.classList.remove("show");
+
+        button.classList.remove("active");
+
+        button.textContent =
+            "🎯 ATIVAR MIRA";
+
+        document
+            .getElementById("miniCrosshair")
+            .checked = false;
+
+        showToast(
+            "Mira desativada"
+        );
+
+    }else{
+
+        crosshair.classList.add("active");
+
+        controls.classList.add("show");
+
+        button.classList.add("active");
+
+        button.textContent =
+            "🎯 DESATIVAR MIRA";
+
+        document
+            .getElementById("miniCrosshair")
+            .checked = true;
+
+        somSucesso();
+
+        showToast(
+            "✓ Mira ativada"
+        );
+    }
+}
+
+function sincronizarMira(ativo){
+
+    somClique();
+
+    const crosshair =
+        document.getElementById("crosshair");
+
+    const controls =
+        document.getElementById(
+            "crosshairControls"
+        );
+
+    const button =
+        document.getElementById(
+            "crosshairButton"
+        );
+
+    if(ativo){
+
+        crosshair.classList.add("active");
+        controls.classList.add("show");
+        button.classList.add("active");
+
+        button.textContent =
+            "🎯 DESATIVAR MIRA";
+
+        somSucesso();
+
+    }else{
+
+        crosshair.classList.remove("active");
+        controls.classList.remove("show");
+        button.classList.remove("active");
+
+        button.textContent =
+            "🎯 ATIVAR MIRA";
+    }
+}
+
+function alterarMira(tipo,valor){
+
+    somClique();
+
+    const crosshair =
+        document.getElementById("crosshair");
+
+    if(tipo === "size"){
+
+        crosshairSize =
+            Number(valor);
+
+        crosshair.style.width =
+            valor + "px";
+
+        crosshair.style.height =
+            valor + "px";
+
+        document
+            .getElementById(
+                "crosshairSizeValue"
+            )
+            .textContent = valor;
+
+    }
+
+    if(tipo === "width"){
+
+        crosshairWidth =
+            Number(valor);
+
+        document
+            .querySelectorAll(
+                ".crosshair-line"
+            )
+            .forEach(function(line){
+
+                if(
+                    line.classList.contains(
+                        "horizontal"
+                    )
+                ){
+
+                    line.style.height =
+                        valor + "px";
+
+                }else{
+
+                    line.style.width =
+                        valor + "px";
+
+                }
+            });
+
+        document
+            .getElementById(
+                "crosshairWidthValue"
+            )
+            .textContent = valor;
+    }
+}
+
+function centralizarMira(){
+
+    somSucesso();
+
+    const crosshair =
+        document.getElementById("crosshair");
+
+    crosshair.style.left = "50%";
+    crosshair.style.top = "50%";
+
+    showToast(
+        "✓ Mira centralizada"
+    );
+}
+
+/* =========================================================
+   MINI MIRA
+========================================================= */
+
+function miniSize(valor){
+
+    somClique();
+
+    document
+        .getElementById(
+            "miniSizeValue"
+        )
+        .textContent = valor;
+
+    alterarMira("size",valor);
+}
+
+/* =========================================================
+   GERADOR
+========================================================= */
+
+function gerarNumero(min,max){
+
+    return Math.floor(
+        Math.random() *
+        (max - min + 1)
+    ) + min;
+}
+
+function gerarConfiguracao(){
+
+    somSucesso();
+
+    document
+        .getElementById("sensGeral")
+        .textContent =
+        gerarNumero(90,100);
+
+    document
+        .getElementById("sensRed")
+        .textContent =
+        gerarNumero(88,98);
+
+    document
+        .getElementById("sens2x")
+        .textContent =
+        gerarNumero(82,94);
+
+    document
+        .getElementById("sens4x")
+        .textContent =
+        gerarNumero(78,90);
+
+    document
+        .getElementById("sensPrecisao")
+        .textContent =
+        gerarNumero(90,100);
+
+    showToast(
+        "✓ Configuração gerada com sucesso"
+    );
+}
+
+function copiarConfiguracao(){
+
+    somClique();
+
+    const texto =
+        "Pedro Regedit Premium\n" +
+        "Geral: " +
+        document.getElementById(
+            "sensGeral"
+        ).textContent + "\n" +
+        "Ponto Vermelho: " +
+        document.getElementById(
+            "sensRed"
+        ).textContent + "\n" +
+        "2X: " +
+        document.getElementById(
+            "sens2x"
+        ).textContent + "\n" +
+        "4X: " +
+        document.getElementById(
+            "sens4x"
+        ).textContent + "\n" +
+        "Precisão: " +
+        document.getElementById(
+            "sensPrecisao"
+        ).textContent;
+
+    if(
+        navigator.clipboard &&
+        navigator.clipboard.writeText
+    ){
+
+        navigator.clipboard
+            .writeText(texto)
+            .then(function(){
+
+                somSucesso();
+
+                showToast(
+                    "✓ Configuração copiada"
+                );
+
+            })
+            .catch(function(){
+
+                showToast(
+                    "Não foi possível copiar"
+                );
+
+            });
+
+    }else{
+
+        showToast(
+            "Copie a configuração manualmente"
+        );
+    }
+}
+
+/* =========================================================
+   DETECTAR DISPOSITIVO
+========================================================= */
+
+function detectarDispositivo(){
+
+    const largura =
+        window.screen.width;
+
+    const altura =
+        window.screen.height;
+
+    document
+        .getElementById(
+            "resolution"
+        )
+        .textContent =
+        largura + " × " + altura;
+
+    document
+        .getElementById(
+            "platformName"
+        )
+        .textContent =
+        navigator.platform || "Android";
+
+    document
+        .getElementById(
+            "deviceName"
+        )
+        .textContent =
+        navigator.userAgent
+            .includes("Android")
+            ? "Android"
+            : "Dispositivo";
+}
+
+/* =========================================================
+   PAINEL FLUTUANTE
+========================================================= */
+
+function showFloatingPanel(){
+
+    somSucesso();
+
+    document
+        .getElementById(
+            "floating"
+        )
+        .classList.add("show");
+
+    showToast(
+        "✓ Painel flutuante ativado"
+    );
+
+    /*
+       Ponte para o Kodular/Android.
+
+       Se existir um método nativo chamado
+       solicitarSobreposicao(), ele será chamado.
+    */
+
+    if(
+        window.Android &&
+        typeof Android.solicitarSobreposicao ===
+        "function"
+    ){
+
+        Android.solicitarSobreposicao();
+    }
+}
+
+function hideFloatingPanel(){
+
+    document
+        .getElementById(
+            "floating"
+        )
+        .classList.remove("show");
+
+    document
+        .getElementById(
+            "miniPanel"
+        )
+        .classList.remove("show");
+
+    document
+        .getElementById(
+            "crosshair"
+        )
+        .classList.remove("active");
+}
+
+function toggleMiniPanel(){
+
+    somClique();
+
+    const painel =
+        document.getElementById(
+            "miniPanel"
+        );
+
+    if(
+        painel.classList.contains("show")
+    ){
+
+        painel.classList.remove("show");
+
+    }else{
+
+        painel.classList.add("show");
+
+        somSucesso();
+
+        showToast(
+            "✓ Painel aberto"
+        );
+    }
+}
+
+/* =========================================================
+   ABRIR FREE FIRE MAX
+========================================================= */
+
+function abrirFreeFire(){
+
+    somSucesso();
+
+    showToast(
+        "✓ Iniciando Free Fire Max..."
+    );
+
+    /*
+       IMPORTANTE:
+
+       O HTML não possui permissão para abrir
+       outro aplicativo Android sozinho.
+
+       No Kodular/Android deve existir a ponte:
+
+       Android.abrirFreeFireMax()
+
+       Essa função nativa deve iniciar o pacote
+       do Free Fire Max instalado no aparelho.
+    */
+
+    if(
+        window.Android &&
+        typeof Android.abrirFreeFireMax ===
+        "function"
+    ){
+
+        try{
+
+            Android.abrirFreeFireMax();
+
+            setTimeout(
+                function(){
+
+                    /*
+                       Depois que o jogo for aberto,
+                       a parte nativa deve manter o
+                       overlay/serviço ativo.
+                    */
+
+                    if(
+                        window.Android &&
+                        typeof Android.iniciarPainelFlutuante ===
+                        "function"
+                    ){
+
+                        Android.iniciarPainelFlutuante();
+                    }
+
+                },
+                500
+            );
+
+        }catch(e){
+
+            tocarSom("erro");
+
+            showToast(
+                "Não foi possível iniciar o jogo"
+            );
+        }
+
+    }else{
+
+        /*
+           Não tenta fingir que abriu.
+        */
+
+        tocarSom("erro");
+
+        showToast(
+            "Configure a ponte Android para abrir o jogo"
+        );
+    }
+}
+
+/* =========================================================
+   TECLADO
+========================================================= */
+
+document
+    .getElementById("password")
+    .addEventListener(
+        "keydown",
+        function(event){
+
+            if(event.key === "Enter"){
+
+                login();
+            }
+        }
+    );
+
+/* =========================================================
+   SOM EM CONTROLES GERAIS
+========================================================= */
+
+document.addEventListener(
+    "click",
+    function(event){
+
+        const alvo =
+            event.target;
+
+        if(
+            alvo.tagName === "BUTTON" &&
+            !alvo.hasAttribute("data-no-sound")
+        ){
+
+            iniciarAudio();
+        }
+    }
+);
+
+/* =========================================================
+   ARRASTAR BOLINHA
+========================================================= */
+
+(function(){
+
+    const floating =
+        document.getElementById(
+            "floating"
+        );
+
+    let arrastando = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    function iniciar(e){
+
+        if(
+            e.target.closest(
+                ".float-close"
+            )
+        ){
+            return;
+        }
+
+        const toque =
+            e.touches
+            ? e.touches[0]
+            : e;
+
+        const rect =
+            floating.getBoundingClientRect();
+
+        offsetX =
+            toque.clientX -
+            rect.left;
+
+        offsetY =
+            toque.clientY -
+            rect.top;
+
+        arrastando = true;
+    }
+
+    function mover(e){
+
+        if(!arrastando){
+            return;
+        }
+
+        const toque =
+            e.touches
+            ? e.touches[0]
+            : e;
+
+        let x =
+            toque.clientX -
+            offsetX;
+
+        let y =
+            toque.clientY -
+            offsetY;
+
+        const largura =
+            floating.offsetWidth;
+
+        const altura =
+            floating.offsetHeight;
+
+        x = Math.max(
+            0,
+            Math.min(
+                window.innerWidth -
+                largura,
+                x
+            )
+        );
+
+        y = Math.max(
+            0,
+            Math.min(
+                window.innerHeight -
+                altura,
+                y
+            )
+        );
+
+        floating.style.left =
+            x + "px";
+
+        floating.style.top =
+            y + "px";
+
+        floating.style.right =
+            "auto";
+
+        floating.style.bottom =
+            "auto";
+
+        e.preventDefault();
+    }
+
+    function finalizar(){
+
+        arrastando = false;
+    }
+
+    floating.addEventListener(
+        "mousedown",
+        iniciar
+    );
+
+    document.addEventListener(
+        "mousemove",
+        mover
+    );
+
+    document.addEventListener(
+        "mouseup",
+        finalizar
+    );
+
+    floating.addEventListener(
+        "touchstart",
+        iniciar,
+        {passive:false}
+    );
+
+    document.addEventListener(
+        "touchmove",
+        mover,
+        {passive:false}
+    );
+
+    document.addEventListener(
+        "touchend",
+        finalizar
+    );
+
+})();
+
+/* =========================================================
+   ARRASTAR MINI PAINEL
+========================================================= */
+
+(function(){
+
+    const painel =
+        document.getElementById(
+            "miniPanel"
+        );
+
+    const cabecalho =
+        painel.querySelector(
+            ".mini-head"
+        );
+
+    let movendo = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    cabecalho.addEventListener(
+        "mousedown",
+        function(e){
+
+            movendo = true;
+
+            const rect =
+                painel.getBoundingClientRect();
+
+            offsetX =
+                e.clientX -
+                rect.left;
+
+            offsetY =
+                e.clientY -
+                rect.top;
+
+            painel.style.transform =
+                "none";
+
+            painel.style.left =
+                rect.left + "px";
+
+            painel.style.top =
+                rect.top + "px";
+
+            somClique();
+        }
+    );
+
+    document.addEventListener(
+        "mousemove",
+        function(e){
+
+            if(!movendo){
+                return;
+            }
+
+            let x =
+                e.clientX -
+                offsetX;
+
+            let y =
+                e.clientY -
+                offsetY;
+
+            x = Math.max(
+                0,
+                Math.min(
+                    window.innerWidth -
+                    painel.offsetWidth,
+                    x
+                )
+            );
+
+            y = Math.max(
+                0,
+                Math.min(
+                    window.innerHeight -
+                    painel.offsetHeight,
+                    y
+                )
+            );
+
+            painel.style.left =
+                x + "px";
+
+            painel.style.top =
+                y + "px";
+        }
+    );
+
+    document.addEventListener(
+        "mouseup",
+        function(){
+
+            movendo = false;
+        }
+    );
+
+})();
+
+</script>
+
+</body>
+</html>
